@@ -1,7 +1,7 @@
 {
   "name": "sanity-plugin-bulk-actions-table",
   "version": "1.0.4",
-  "description": "A powerful table view plugin for Sanity Studio v3/v4 with bulk actions, column selection, and document management capabilities",
+  "description": "A powerful table view plugin for Sanity Studio v6/v7 with bulk actions, column selection, and document management capabilities",
   "keywords": [
     "sanity",
     "sanity-plugin",
@@ -37,14 +37,10 @@
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -53,11 +49,16 @@
   ],
   "sanityPlugin": {
     "verifyPackage": {
+      "bannedFiles": false,
       "eslintImports": false,
+      "oxfmt": false,
+      "oxlint": false,
       "sanityV2Json": false
     }
   },
   "dependencies": {
+    "@sanity/icons": "^3.7.0",
+    "@sanity/ui": "^2.15.17",
     "classnames": "^2.5.1",
     "lodash.debounce": "^4.0.8",
     "lodash.get": "^4.4.2",
@@ -73,16 +74,15 @@
     "@sanity/cli": "^3.88.3",
     "@sanity/client": "^7.2.1",
     "@sanity/components": "^2.14.0",
-    "@sanity/icons": "^3.7.0",
     "@sanity/incompatible-plugin": "^1.0.5",
-    "@sanity/pkg-utils": "^6.12.1",
-    "@sanity/plugin-kit": "^4.0.19",
-    "@sanity/ui": "^2.15.17",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@sanity/vision": "^3.88.3",
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "@types/lodash": "^4.17.20",
     "@types/lodash.debounce": "^4.0.9",
     "@types/lodash.get": "^4.4.9",
+    "@types/node": "^22.12.0",
     "@types/pluralize": "^0.0.33",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
@@ -101,23 +101,34 @@
     "prettier": "^3.5.3",
     "prettier-plugin-packagejson": "^2.5.13",
     "prop-types": "^15.8.1",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-icons": "^5.5.0",
     "rxjs": "^7.8.2",
-    "sanity": "^3.88.3",
+    "sanity": "^7.0.0",
     "sanity-plugin-utils": "^1.6.7",
     "semantic-release": "^24.2.3",
-    "styled-components": "^6.1.18",
-    "typescript": "5.7.2"
+    "styled-components": "^6.7.0",
+    "typescript": "6.0.3"
   },
   "peerDependencies": {
-    "react": "^18 || ^19",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "browserslist": "extends @sanity/browserslist-config",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
-  "packageManager": "pnpm@9.15.1+sha512.1acb565e6193efbebda772702950469150cf12bcc764262e7587e71d19dc98a423dff9536e57ea44c49bdf790ff694e83c27be5faa23d67e0c033b583be4bfcf"
+  "packageManager": "pnpm@9.15.1+sha512.1acb565e6193efbebda772702950469150cf12bcc764262e7587e71d19dc98a423dff9536e57ea44c49bdf790ff694e83c27be5faa23d67e0c033b583be4bfcf",
+  "inlinedDependencies": {
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  }
 }

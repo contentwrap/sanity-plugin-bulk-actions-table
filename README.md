@@ -306,9 +306,9 @@ Seamless integration with Sanity's draft system:
 
 ## Requirements
 
-- Sanity Studio v3/v4
-- React 18+
-- Node.js 16+
+- Sanity Studio v6 (6.27.0 or later) or v7
+- React 19.2+
+- Node.js 22.12+
 - TypeScript (recommended)
 
 ---

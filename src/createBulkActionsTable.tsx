@@ -24,11 +24,11 @@ import classNames from 'classnames';
 import get from 'lodash.get';
 import pluralize, { singular } from 'pluralize';
 import { useMemo, useRef } from 'react';
-import { Preview } from 'sanity';
 import { ListItem, usePaneRouter } from 'sanity/structure';
 
 import BulkActionsMenu from './BulkActionsMenu';
 import ColumnSelector from './ColumnSelector';
+import { Preview } from './Preview';
 import SearchField from './SearchField';
 import {
   Options,
