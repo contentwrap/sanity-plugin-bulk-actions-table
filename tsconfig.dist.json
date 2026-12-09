@@ -10,6 +10,6 @@
   "compilerOptions": {
     "noEmit": true,
     "declaration": true,
-    "declarationMap": true
+    "declarationMap": false
   }
 }
